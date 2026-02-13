@@ -34,6 +34,9 @@
 #include"../../../include/System.h"
 #include"../include/ImuTypes.h"
 
+// COVINS
+#include <covins/covins_base/config_comm.hpp>
+
 using namespace std;
 
 class ImuGrabber
@@ -93,7 +96,7 @@ int main(int argc, char **argv)
   }
 
   // Create SLAM system. It initializes all system threads and gets ready to process frames.
-  ORB_SLAM3::System SLAM(argv[1],argv[2],ORB_SLAM3::System::IMU_STEREO,true);
+  ORB_SLAM3::System SLAM(argv[1],argv[2],ORB_SLAM3::System::IMU_STEREO,covins_params::orb::activate_visualization);
 
   ImuGrabber imugb;
   ImageGrabber igb(&SLAM,&imugb,sbRect == "true",bEqual);

@@ -42,39 +42,9 @@ RUN apt-get update && apt-get install -y \
 					  libvtk6-dev \
 					  libv4l-dev \
                       libomp-dev \
-                      libglew-dev
+                      libglew-dev \
+                      tmux
 
-#--------------------------
-# BUILD COVINS
-#--------------------------
-COPY ./ $CATKIN_WS/src/covins
-ARG NR_JOBS=
 WORKDIR $CATKIN_WS
 ENV TERM xterm
 ENV PYTHONIOENCODING UTF-8
-
-RUN catkin init && \
-    catkin config \
-      --extend /opt/ros/melodic \
-      --merge-devel \
-      --cmake-args -DCMAKE_BUILD_TYPE=RelWithDebInfo && \
-    chmod +x src/covins/install_file.sh && \
-    ./src/covins/install_file.sh $NR_JOBS && \
-    sed -i '/exec "$@"/i \
-            source "${CATKIN_WS}/devel/setup.bash"' /ros_entrypoint.sh
-
-#--------------------------
-# BUILD COVINS ROS NODE
-#--------------------------
-WORKDIR $CATKIN_WS
-RUN cd src && \
-    git clone https://github.com/ros-perception/vision_opencv.git && \
-    cd vision_opencv && \
-    git checkout melodic && \
-    cd cv_bridge && \
-    sed -i '4d' CMakeLists.txt && \
-    sed -i '3afind_package(catkin REQUIRED COMPONENTS rosconsole sensor_msgs opencv3_catkin)' CMakeLists.txt && \
-    catkin build -j $NR_JOBS cv_bridge && \
-    cd $CATKIN_WS/devel/lib && \
-    ldd libcv_bridge.so | grep opencv_core && \
-    catkin build -j $NR_JOBS ORB_SLAM3

@@ -1,0 +1,24 @@
+services:
+  covins:
+    image: covins
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: covins
+    entrypoint: ["/bin/bash"]
+    network_mode: host
+    stdin_open: true
+    tty: true
+    environment:
+      - DISPLAY=${DISPLAY}
+      - QT_X11_NO_MITSHM=1
+      - LIBGL_ALWAYS_INDIRECT=1
+    devices:
+      - /dev/dri:/dev/dri
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      - ${XAUTHORITY:-$HOME/.Xauthority}:/root/.Xauthority:rw
+      - /data:/data
+      - /data1:/data1
+      - /data2:/data2
+      - ..:/root/covins_ws/src/covins

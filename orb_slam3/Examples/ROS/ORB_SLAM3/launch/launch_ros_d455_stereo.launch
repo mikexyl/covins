@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<launch>
+
+<param name="/use_sim_time" value="true" />
+<arg name="ag_n" default="0" />
+<arg name="robot_name" default="thoth" />
+<arg name="voc" default="$(find covins_comm)/../orb_slam3/Vocabulary/ORBvoc.txt" />
+<arg name="cam" default="$(find covins_comm)/../orb_slam3/Examples/Stereo-Inertial/D455.yaml" />
+
+<node pkg="ORB_SLAM3" type="Stereo_Inertial" name="ORB_SLAM3_stereoi$(arg ag_n)" args="$(arg voc) $(arg cam) false" output="screen">
+    <remap from="/camera/left/image_raw" to="/realsense/infra1/image_rect_raw$(arg ag_n)"/>
+    <remap from="/camera/right/image_raw" to="/realsense/infra2/image_rect_raw$(arg ag_n)"/>
+    <remap from="/imu" to="/$(arg robot_name)/forward/imu"/>
+</node>
+
+</launch>

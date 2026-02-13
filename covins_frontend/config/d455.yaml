@@ -1,44 +1,45 @@
 %YAML:1.0
 
 #--------------------------------------------------------------------------------------------
-# Camera Parameters. Adjust them!
+# Camera Parameters (from /data2/campus/calibration - left infrared camera)
 #--------------------------------------------------------------------------------------------
-Camera.type: "PinHole" # Currently only Pinhole Model is supported
+Camera.type: "PinHole"
 
-# Camera calibration and distortion parameters (OpenCV) 
-Camera.fx: 432.0433654785156
-Camera.fy: 432.0433654785156
-Camera.cx: 423.03424072265625
-Camera.cy: 235.6173095703125
+# Camera calibration and distortion parameters (OpenCV)
+Camera.fx: 377.229220831
+Camera.fy: 377.486565843
+Camera.cx: 326.351864976
+Camera.cy: 239.659665361
 
-Camera.k1: -0.00859388429671526
-Camera.k2: 0.04788520932197571
-Camera.p1: -0.04412417113780975
-Camera.p2: 0.008043156005442142
+Camera.k1: -0.00439906
+Camera.k2: -0.00467669
+Camera.p1: 0.00017386
+Camera.p2: 0.00324217
 
 # Camera resolution
-Camera.width: 848
+Camera.width: 640
 Camera.height: 480
 
-# Camera frames per second 
-Camera.fps: 30.0
+# Camera frames per second
+Camera.fps: 20.0
 
 # Color order of the images (0: BGR, 1: RGB. It is ignored if images are grayscale)
 Camera.RGB: 1
 
-# Set this to 1 while using Fisheye Cameras like the T265. For now this distortion is not 
+# Set this to 1 while using Fisheye Cameras like the T265. For now this distortion is not
 # supported so we undistort the raw image and use it for all computations
 is_fisheye: 0
 
 # Transformation from camera to body-frame (imu)
+# T_BS from LeftCameraParams.yaml (body/IMU frame is identity)
 Tbc: !!opencv-matrix
    rows: 4
    cols: 4
    dt: f
-   data: [1, 0, 0, 0.03,
-          0, 1, 0, -0.007,
-          0, 0, 1, -0.016,
-          0, 0, 0, 1]
+   data: [0.99985945, -0.01443721,  0.00852319, -0.02647408,
+          0.01453776,  0.99982404, -0.01185494,  0.00914898,
+         -0.00835054,  0.01197718,  0.99989340,  0.02575617,
+          0.00000000,  0.00000000,  0.00000000,  1.00000000]
 
 
 #--------------------------------------------------------------------------------------------
@@ -49,28 +50,24 @@ Tbc: !!opencv-matrix
 odom_in_imu_frame: 0
 
 # Feature type. Currently only ORB and SIFT supported
-extractor.type: 'ORB' 
-extractor.nFeatures: 1000 # 1000 for ORB and 300 for SIFT
+extractor.type: 'ORB'
+extractor.nFeatures: 1000
 
 #--------------------------------------------------------------------------------------------
-# KF genration Parameters
+# KF generation Parameters
 #--------------------------------------------------------------------------------------------
 
 #Minimum translational distance in metres for considering a new KF
 t_min: 0.15
-#Minimum rotational angle in radians for considering a KF. A new KF is generated if either of the
-# translational or rotational condition is satisfied
+#Minimum rotational angle in radians for considering a KF
 r_min: 0.15
 
 #--------------------------------------------------------------------------------------------
-# ORB Parameters 
+# ORB Parameters
 #--------------------------------------------------------------------------------------------
-# For Place Recogntion, ORB Features are used
-# The following parameters are used for ORB features for Place recognition 
-# and also for ORB features for Matching (if extractor.type is ORB)
 
 # ORB Extractor: Number of features per image
-ORBextractor.nFeaturesPR: 1000 # 1000
+ORBextractor.nFeaturesPR: 1000
 
 # ORB Extractor: Scale factor between levels in the scale pyramid
 ORBextractor.scaleFactor: 1.2
@@ -78,8 +75,5 @@ ORBextractor.scaleFactor: 1.2
 ORBextractor.nLevels: 8
 
 # ORB Extractor: Fast threshold
-# Image is divided in a grid. At each cell FAST are extracted imposing a minimum response.
-# Firstly we impose iniThFAST. If no corners are detected we impose a lower value minThFAST
-# You can lower these values if your images have low contrast
 ORBextractor.iniThFAST: 20
 ORBextractor.minThFAST: 7

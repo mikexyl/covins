@@ -1,0 +1,134 @@
+%YAML:1.0
+
+#--------------------------------------------------------------------------------------------
+# Camera Parameters (from /data2/campus/calibration - left infrared camera)
+# Images are pre-rectified (image_rect_raw), so distortion = 0
+#--------------------------------------------------------------------------------------------
+Camera.type: "PinHole"
+
+# Camera calibration parameters (post-rectification, using left camera intrinsics)
+Camera.fx: 377.229220831
+Camera.fy: 377.486565843
+Camera.cx: 326.351864976
+Camera.cy: 239.659665361
+
+# Zero distortion (images are pre-rectified by RealSense)
+Camera.k1: 0.0
+Camera.k2: 0.0
+Camera.p1: 0.0
+Camera.p2: 0.0
+
+Camera.width: 640
+Camera.height: 480
+
+# Camera frames per second
+Camera.fps: 20.0
+
+# stereo baseline times fx
+# baseline = right_tx - left_tx = 0.06845528 - (-0.02647408) = 0.09492936 m
+Camera.bf: 35.814
+
+# Color order of the images (0: BGR, 1: RGB. It is ignored if images are grayscale)
+Camera.RGB: 1
+
+# Close/Far threshold. Baseline times.
+ThDepth: 40.0
+
+# Transformation from left camera to body-frame (imu)
+# T_BS from LeftCameraParams.yaml
+Tbc: !!opencv-matrix
+   rows: 4
+   cols: 4
+   dt: f
+   data: [0.99985945, -0.01443721,  0.00852319, -0.02647408,
+          0.01453776,  0.99982404, -0.01185494,  0.00914898,
+         -0.00835054,  0.01197718,  0.99989340,  0.02575617,
+          0.00000000,  0.00000000,  0.00000000,  1.00000000]
+
+# IMU noise (from ImuParams.yaml)
+IMU.NoiseGyro: 0.04       # [rad/s/sqrt(Hz)] gyroscope noise density
+IMU.NoiseAcc: 0.04        # [m/s^2/sqrt(Hz)] accelerometer noise density
+IMU.GyroWalk: 0.00266     # [rad/s^2/sqrt(Hz)] gyroscope random walk
+IMU.AccWalk: 0.00433      # [m/s^3/sqrt(Hz)] accelerometer random walk
+IMU.Frequency: 400
+
+#--------------------------------------------------------------------------------------------
+# Stereo Rectification (not needed - images are pre-rectified by RealSense)
+# These are provided in case do_rectify is set to true
+#--------------------------------------------------------------------------------------------
+LEFT.height: 480
+LEFT.width: 640
+LEFT.D: !!opencv-matrix
+   rows: 1
+   cols: 5
+   dt: d
+   data: [-0.00439906, -0.00467669, 0.00017386, 0.00324217, 0.0]
+LEFT.K: !!opencv-matrix
+   rows: 3
+   cols: 3
+   dt: d
+   data: [377.229220831, 0.0, 326.351864976, 0.0, 377.486565843, 239.659665361, 0.0, 0.0, 1.0]
+LEFT.R: !!opencv-matrix
+   rows: 3
+   cols: 3
+   dt: d
+   data: [1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0]
+LEFT.P: !!opencv-matrix
+   rows: 3
+   cols: 4
+   dt: d
+   data: [377.229220831, 0, 326.351864976, 0, 0, 377.486565843, 239.659665361, 0, 0, 0, 1, 0]
+
+RIGHT.height: 480
+RIGHT.width: 640
+RIGHT.D: !!opencv-matrix
+   rows: 1
+   cols: 5
+   dt: d
+   data: [-0.00335524, -0.00555376, 0.00064889, 0.00272202, 0.0]
+RIGHT.K: !!opencv-matrix
+   rows: 3
+   cols: 3
+   dt: d
+   data: [377.535257164, 0.0, 328.193371286, 0.0, 377.209841379, 240.426878936, 0.0, 0.0, 1.0]
+RIGHT.R: !!opencv-matrix
+   rows: 3
+   cols: 3
+   dt: d
+   data: [1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0]
+RIGHT.P: !!opencv-matrix
+   rows: 3
+   cols: 4
+   dt: d
+   data: [377.229220831, 0, 326.351864976, -35.814, 0, 377.486565843, 239.659665361, 0, 0, 0, 1, 0]
+
+#--------------------------------------------------------------------------------------------
+# ORB Parameters
+#--------------------------------------------------------------------------------------------
+
+# ORB Extractor: Number of features per image
+ORBextractor.nFeatures: 1200
+
+# ORB Extractor: Scale factor between levels in the scale pyramid
+ORBextractor.scaleFactor: 1.2
+
+# ORB Extractor: Number of levels in the scale pyramid
+ORBextractor.nLevels: 8
+
+# ORB Extractor: Fast threshold
+ORBextractor.iniThFAST: 20
+ORBextractor.minThFAST: 7
+
+#--------------------------------------------------------------------------------------------
+# Viewer Parameters
+#--------------------------------------------------------------------------------------------
+Viewer.KeyFrameSize: 0.05
+Viewer.KeyFrameLineWidth: 1
+Viewer.GraphLineWidth: 0.9
+Viewer.PointSize: 2
+Viewer.CameraSize: 0.08
+Viewer.CameraLineWidth: 3
+Viewer.ViewpointX: 0
+Viewer.ViewpointY: -0.7
+Viewer.ViewpointZ: -3.5
+Viewer.ViewpointF: 500
